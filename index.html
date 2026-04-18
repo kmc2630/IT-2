@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>話題ガチャ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-texts">
+        <p class="hero-label">Conversation Starter</p>
+        <h1 class="app-title">話題ガチャ</h1>
+        <p class="app-subtitle">話すことないときに使えるよ</p>
+      </div>
+      <button id="settingsToggle" class="btn btn-secondary">設定</button>
+    </header>
+
+    <section id="categoryScreen" class="panel">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">CATEGORY</p>
+          <h2 class="section-title">カテゴリを選ぶ</h2>
+          <p class="section-description">気になるジャンルを押してね</p>
+        </div>
+      </div>
+
+      <div id="categoryButtons" class="category-grid"></div>
+
+      <div id="settingsBox" class="settings-box">
+        <div class="settings-columns">
+          <section class="settings-card">
+            <p class="section-kicker">DISPLAY</p>
+            <h3 class="settings-title">表示設定</h3>
+
+            <div class="switch-row">
+              <span>ダークモード</span>
+              <input id="darkModeToggle" type="checkbox" />
+            </div>
+          </section>
+
+          <section class="settings-card">
+            <p class="section-kicker">EDITOR</p>
+            <h3 class="settings-title">カテゴリと話題を編集</h3>
+
+
+            <div class="setting-block">
+              <label for="newCategoryInput">新しいカテゴリ</label>
+              <div class="input-row">
+                <input id="newCategoryInput" class="text-input" type="text" placeholder="例：旅行" />
+                <button id="addCategoryButton" class="btn btn-primary" type="button">追加</button>
+              </div>
+            </div>
+
+            <div class="setting-block">
+              <label for="editCategorySelect">編集するカテゴリ</label>
+              <select id="editCategorySelect" class="text-input"></select>
+              <p id="topicCount" class="meta-text">話題 0個</p>
+            </div>
+
+            <div class="setting-block">
+              <label for="singleTopicInput">話題を追加</label>
+              <div class="input-row">
+                <input id="singleTopicInput" class="text-input" type="text" placeholder="例：最近ハマってることは？" />
+                <button id="addSingleTopicButton" class="btn btn-primary" type="button">追加</button>
+              </div>
+            </div>
+
+            <div class="setting-block">
+              <div class="list-head">
+                <label>このカテゴリの話題一覧</label>
+                <button id="clearTopicsButton" class="btn btn-danger" type="button">全部消す</button>
+              </div>
+
+              <ul id="topicItemsList" class="topic-list"></ul>
+              <p id="emptyTopics" class="empty-text">まだ話題はないで</p>
+            </div>
+
+            <div class="button-row">
+              <button id="deleteCategoryButton" class="btn btn-danger">カテゴリを削除</button>
+              <button id="resetTopicsButton" class="btn btn-secondary">初期話題に戻す</button>
+              <button id="clearHistoryButton" class="btn btn-secondary">履歴を消す</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="shuffleScreen" class="panel hidden">
+      <div class="shuffle-header">
+        <button id="backButton" class="btn btn-secondary">← カテゴリに戻る</button>
+
+        <div class="selected-block">
+          <p class="section-kicker">SELECTED CATEGORY</p>
+          <div id="selectedCategoryName" class="selected-category">カテゴリ名</div>
+        </div>
+      </div>
+
+      <div class="talk-panel">
+        <p class="section-kicker">TOPIC</p>
+        <h2 class="section-title">今の話題</h2>
+
+        <div id="topicBox" class="topic-box">
+          <div class="slot-mask-top"></div>
+          <div class="slot-mask-bottom"></div>
+
+          <div class="slot-window">
+            <div id="slotReel" class="slot-reel">
+              <div class="slot-item">シャッフルを押して話題を出そう</div>
+              <div class="slot-item">シャッフルを押して話題を出そう</div>
+              <div class="slot-item">シャッフルを押して話題を出そう</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="button-row center">
+          <button id="shuffleButton" class="btn btn-primary btn-large">SHUFFLE</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">HISTORY</p>
+          <h2 class="section-title">履歴</h2>
+          <p class="section-description">最近止まった話題を見返せるようにしてる</p>
+        </div>
+      </div>
+
+      <ul id="historyList" class="history-list"></ul>
+      <p id="emptyHistory" class="empty-text">まだ履歴はないっぽい</p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
